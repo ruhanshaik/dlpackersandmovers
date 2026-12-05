@@ -8,7 +8,7 @@
   const fallbackHeader = `
     <header id="dl-header" class="dl-header">
       <nav class="dl-header__nav" aria-label="Primary navigation">
-        <a href="index.html" class="dl-header__brand" aria-label="DL Packers and Movers — Home">
+        <a href="/" class="dl-header__brand" aria-label="DL Packers and Movers — Home">
           <img src="assets/images/brand-logo.png" alt="DL Packers &amp; Movers logo" class="dl-header__logo" width="68" height="48">
           <span class="dl-header__brand-text">Packers &amp;<br>Movers</span>
         </a>
@@ -17,7 +17,7 @@
         </button>
         <div class="dl-header__menu" id="dlMenu">
           <ul class="dl-header__links">
-            <li><a href="index.html" data-nav="index.html">Home</a></li>
+            <li><a href="/" data-nav="/">Home</a></li>
             <li><a href="about.html" data-nav="about.html">About</a></li>
             <li><a href="services.html" data-nav="services.html">Services</a></li>
             <li><a href="contact.html" data-nav="contact.html">Contact</a></li>
@@ -54,7 +54,9 @@
     if (!header || !toggle || !menu) return;
 
     // Active link highlighting
-    const page = location.pathname.split("/").pop() || "index.html";
+    const page = location.pathname === "/"
+      ? "/"
+      : location.pathname.split("/").pop();
     header.querySelectorAll("[data-nav]").forEach((a) => {
       if (a.dataset.nav === page) {
         a.classList.add("is-active");

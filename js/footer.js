@@ -20,7 +20,7 @@
             </div>
             <div class="dl-footer__columns">
               <div class="dl-footer__col"><h4>Company</h4><ul>
-                <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+                <li><a href="/">Home</a></li><li><a href="about.html">About Us</a></li>
                 <li><a href="services.html">Services</a></li><li><a href="contact.html">Contact Us</a></li>
               </ul></div>
               <div class="dl-footer__col"><h4>Our Services</h4><ul id="dlFooterServices"></ul></div>
@@ -77,7 +77,7 @@
     const svc = document.getElementById("dlFooterServices");
     if (svc && cfg.footerServices) {
       svc.innerHTML = cfg.footerServices
-        .map((s) => `<li><a href="services.html">${s}</a></li>`)
+        .map(({ label, href }) => `<li><a href="${href}">${label}</a></li>`)
         .join("");
     }
 
@@ -116,11 +116,6 @@
           label: "Email us",
           href: `mailto:${cfg.email || ""}`,
           svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`,
-        },
-        {
-          label: "Instagram",
-          href: (cfg.social && cfg.social.instagram) || "#",
-          svg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
         },
       ];
 

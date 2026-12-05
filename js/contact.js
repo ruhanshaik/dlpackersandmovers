@@ -215,11 +215,4 @@
     });
   }
 
-  // Populate business hours from config
-  const hoursList = document.getElementById("dlHours");
-  if (hoursList && window.DL_CONFIG && Array.isArray(DL_CONFIG.hours)) {
-    hoursList.innerHTML = DL_CONFIG.hours
-      .map((h) => `<li><span>${h.day}</span><strong>${h.time}</strong></li>`)
-      .join("");
-  }
 })();
